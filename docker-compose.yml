@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: mewhelp
     ports:
-      - "3306:3306"
+      - "3307:3306"   # 本机 3306 被其它项目占用,改 3307;应用通过 DATABASE_URL 指定
     volumes:
       - mewhelp-mysql-data:/var/lib/mysql
       - ./sql:/docker-entrypoint-initdb.d:ro   # 首启按文件名序执行 ch02-ddl.sql → ch02-seed.sql
@@ -53,6 +53,7 @@ services:
     image: milvusdb/milvus:v2.6.22
     container_name: mewhelp-milvus
     command: ["milvus", "run", "standalone"]
+    restart: unless-stopped   # etcd 未就绪启动会 panic 退出,加自动重启兜底
     environment:
       ETCD_ENDPOINTS: etcd:2379
       MINIO_ADDRESS: minio:9000
@@ -66,10 +67,12 @@ services:
       retries: 5
     ports:
       - "19530:19530"
-      - "9091:9091"
+      - "19531:9091"   # 主机 9091 被 langfuse-minio 占用,改 19531;容器内健康检查仍走 9091
     depends_on:
-      - etcd
-      - minio
+      etcd:
+        condition: service_healthy   # 等 etcd 就绪再启,避免 etcd client 连不上 panic
+      minio:
+        condition: service_healthy
 
 volumes:
   mewhelp-mysql-data:
