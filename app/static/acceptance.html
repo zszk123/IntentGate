@@ -9,23 +9,25 @@
   <style>
     .cards { margin-top: 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     .gcard {
-      background: var(--cream); border: 4px solid var(--ink); box-shadow: var(--shadow);
-      padding: 12px 14px 14px; display: flex; flex-direction: column;
+      background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      padding: 14px 16px 16px; display: flex; flex-direction: column; border-radius: 14px;
+      transition: box-shadow .16s ease;
     }
+    .gcard:hover { box-shadow: var(--shadow); }
     .gcard .head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .gcard .no {
-      border: 3px solid var(--ink); background: var(--paper); width: 26px; height: 26px;
+      border: 1px solid var(--line); background: var(--paper); width: 26px; height: 26px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 13px; flex-shrink: 0;
+      font-weight: 700; font-size: 13px; flex-shrink: 0; border-radius: 8px;
     }
-    .gcard.pass .no { background: var(--online); }
-    .gcard.fail .no { background: var(--error); color: #fff; }
+    .gcard.pass .no { background: var(--online); border-color: var(--online); color: #fff; }
+    .gcard.fail .no { background: var(--error); border-color: var(--error); color: #fff; }
     .gcard h3 { font-size: 14px; margin: 0; }
     .gcard .headline {
-      margin: 10px 0 0; font-size: 13px; line-height: 1.7; background: var(--paper);
-      border: 2px solid var(--ink); padding: 7px 10px;
+      margin: 10px 0 0; font-size: 13px; line-height: 1.7; background: var(--cream);
+      border: 1px solid var(--line); padding: 8px 11px; border-radius: 10px;
     }
-    .gcard .note { margin-top: 7px; font-size: 12px; color: #6d6478; line-height: 1.7; }
+    .gcard .note { margin-top: 7px; font-size: 12px; color: #667085; line-height: 1.7; }
     .gcard .foot { margin-top: auto; }
   </style>
 </head>

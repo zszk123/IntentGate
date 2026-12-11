@@ -10,13 +10,13 @@
     .kpis { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); margin-top: 4px; }
     @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
     .kpi {
-      background: var(--paper); border: 3px solid var(--ink); box-shadow: var(--shadow-sm);
+      background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
       padding: 10px 13px 12px;
     }
     .kpi .k-label { font-size: 11.5px; color: var(--muted); }
     .kpi .k-val { font-size: 25px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
     .kpi .k-val small { font-size: 13px; margin-left: 2px; }
-    .kpi .k-sub { font-size: 11.5px; color: #6d6478; line-height: 1.7; }
+    .kpi .k-sub { font-size: 11.5px; color: #667085; line-height: 1.7; }
 
     /* 占比条:一条一意图,长度即占比 */
     .shares { margin-top: 14px; display: flex; flex-direction: column; gap: 11px; }
@@ -24,16 +24,16 @@
     .sh-label .nm b { font-weight: 700; }
     .sh-label .nm span { color: var(--muted); font-size: 11px; margin-left: 7px; }
     .sh-label .pv { font-variant-numeric: tabular-nums; font-weight: 700; }
-    .bar-track { height: 15px; border: 2px solid var(--ink); background: var(--cream); margin-top: 4px; }
+    .bar-track { height: 15px; border: 1px solid var(--line); background: var(--cream); margin-top: 4px; }
     .bar-fill { height: 100%; display: block; background: var(--sky); }
     .bar-fill.top { background: var(--coral); }
 
     /* 读图小注 */
     .read {
-      margin-top: 13px; border: 3px dashed var(--ink); background: var(--paper);
+      margin-top: 13px; border: 1px dashed var(--line); background: var(--paper);
       padding: 9px 13px; font-size: 12.5px; line-height: 1.8;
     }
-    .read b { background: var(--fur); padding: 0 4px; border: 2px solid var(--ink); }
+    .read b { background: var(--fur); padding: 0 4px; border: 1px solid var(--line); }
     .read::before {
       content: "读图"; float: left; font-size: 11px; background: var(--ink); color: var(--cream);
       padding: 1px 7px; margin: 2px 9px 2px 0;
@@ -42,8 +42,8 @@
     .subhead { font-size: 13px; font-weight: 700; margin: 16px 0 2px; }
     .subhead .unit { color: var(--muted); font-weight: 400; font-size: 11.5px; margin-left: 7px; }
 
-    table.tbl td.up { color: #2f8f3c; }
-    table.tbl td.down { background: #ffe9ec; color: var(--error); font-weight: 700; }
+    table.tbl td.up { color: #067647; }
+    table.tbl td.down { background: #fee4e2; color: var(--error); font-weight: 700; }
     table.tbl td.flat { color: var(--muted); }
     table.tbl td .arrow { margin-left: 5px; }
 
@@ -59,14 +59,14 @@
 
     .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 2px; }
     .lg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
-    .lg i { width: 12px; height: 12px; border: 2px solid var(--ink); flex: none; }
+    .lg i { width: 12px; height: 12px; border: 1px solid var(--line); flex: none; }
 
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-    .note { border: 3px solid var(--ink); background: var(--paper); padding: 10px 13px; }
+    .note { border: 1px solid var(--line); background: var(--paper); padding: 10px 13px; }
     .note h3 { margin: 0 0 5px; font-size: 12.5px; }
-    .note p { margin: 0; font-size: 12px; color: #6d6478; line-height: 1.8; }
-    .note code { background: var(--cream); border: 2px solid var(--ink); padding: 0 4px; font-size: 11.5px; }
+    .note p { margin: 0; font-size: 12px; color: #667085; line-height: 1.8; }
+    .note code { background: var(--cream); border: 1px solid var(--line); padding: 0 4px; font-size: 11.5px; }
   </style>
 </head>
 <body>

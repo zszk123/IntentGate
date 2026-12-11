@@ -9,21 +9,21 @@
   <style>
     /* 一行一条问题:问法在前,来源与频次在后,多标签的把同伴类目也摆出来 */
     .qrow {
-      border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow-sm);
       padding: 10px 13px; margin-top: 10px;
     }
     .qrow .q { font-size: 13.5px; font-weight: 700; line-height: 1.6; }
     .qrow .q .id { font-size: 11px; font-weight: 400; color: var(--muted); margin-right: 7px; }
     .qrow .meta {
       margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px;
-      font-size: 11.5px; color: #6d6478; align-items: center;
+      font-size: 11.5px; color: #667085; align-items: center;
     }
     .qrow .meta b { color: var(--ink); }
     .tag {
-      font-size: 11px; border: 2px solid var(--ink); background: var(--cream); padding: 0 5px;
+      font-size: 11px; border: 1px solid var(--line); background: var(--cream); padding: 0 5px;
     }
     .tag.self { background: var(--fur); font-weight: 700; }
-    .raw { margin-top: 7px; font-size: 12px; color: #6d6478; line-height: 1.7; }
+    .raw { margin-top: 7px; font-size: 12px; color: #667085; line-height: 1.7; }
     .raw .k { font-size: 10.5px; color: var(--muted); display: block; }
 
     .pager { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -31,8 +31,8 @@
     .pager .info b { font-variant-numeric: tabular-nums; }
     .picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .picker a {
-      font-size: 12px; text-decoration: none; color: var(--ink); border: 3px solid var(--ink);
-      background: var(--paper); padding: 3px 9px; box-shadow: 2px 2px 0 var(--ink);
+      font-size: 12px; text-decoration: none; color: var(--ink); border: 1px solid var(--line);
+      background: var(--paper); padding: 3px 9px; box-shadow: var(--shadow-sm);
     }
     .picker a.on { background: var(--fur); font-weight: 700; }
     .picker a .n { color: var(--muted); margin-left: 5px; }

@@ -7,60 +7,64 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='2' y='2' width='4' height='4' fill='%232b2632'/><rect x='10' y='2' width='4' height='4' fill='%232b2632'/><rect x='2' y='4' width='12' height='9' fill='%232b2632'/><rect x='3' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='11' y='3' width='2' height='3' fill='%23ff9f57'/><rect x='3' y='5' width='10' height='7' fill='%23ff9f57'/><rect x='5' y='7' width='1' height='2' fill='%232b2632'/><rect x='10' y='7' width='1' height='2' fill='%232b2632'/><rect x='7' y='9' width='2' height='1' fill='%23ff8095'/></svg>" />
   <style>
     :root {
-      --ink: #2b2632;
-      --fur: #ff9f57;
-      --coral: #ff7a59;
-      --cream: #fff6e6;
-      --paper: #fffaf0;
-      --muted: #9b8f86;
-      --error: #d6455a;
-      --online: #5fcf6a;
-      --shadow: 4px 4px 0 var(--ink);
-      --shadow-sm: 3px 3px 0 var(--ink);
-      --shadow-lg: 8px 8px 0 var(--ink);
+      --ink: #101828;
+      --fur: #2f6bff;
+      --coral: #7c5cff;
+      --cream: #f6f8fc;
+      --paper: #ffffff;
+      --muted: #667085;
+      --error: #e5484d;
+      --online: #12b76a;
+      --sky: #36c5f0;
+      --violet: #8b5cf6;
+      --line: #e4e9f2;
+      --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.07);
+      --shadow-sm: 0 1px 2px rgba(16,24,40,.07);
+      --shadow-lg: 0 20px 48px rgba(16,24,40,.16);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
-      font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas,
-        "PingFang SC", "Microsoft YaHei", monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
-      background-color: #f7d9a8;
+      background-color: #f3f5fa;
       background-image:
-        linear-gradient(rgba(43,38,50,0.05) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(43,38,50,0.05) 2px, transparent 2px);
-      background-size: 24px 24px;
+        radial-gradient(1100px 480px at 12% -10%, rgba(47,107,255,.10), transparent 62%),
+        radial-gradient(880px 420px at 90% -12%, rgba(124,92,255,.08), transparent 58%);
       padding: 24px 16px 64px;
     }
     .wrap { max-width: 1080px; margin: 0 auto; }
 
     .topbar {
-      background: var(--cream); border: 4px solid var(--ink); box-shadow: var(--shadow-lg);
+      background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
       padding: 14px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      border-radius: 14px;
     }
-    .topbar h1 { font-size: 18px; margin: 0; letter-spacing: 1px; }
+    .topbar h1 { font-size: 18px; margin: 0; letter-spacing: .5px; }
     .topbar .sub { color: var(--muted); font-size: 12px; }
     .spacer { flex: 1; }
     .btn {
-      font: inherit; cursor: pointer; border: 3px solid var(--ink); background: var(--paper);
-      padding: 6px 14px; box-shadow: var(--shadow-sm); font-weight: 700;
+      font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--paper);
+      padding: 6px 14px; box-shadow: var(--shadow-sm); font-weight: 700; border-radius: 9px;
+      transition: all .16s ease;
     }
-    .btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn:hover { border-color: var(--fur); color: var(--fur); }
+    .btn:active { transform: translateY(1px); }
 
     /* 统计条 */
     .stats {
       margin-top: 16px; display: flex; gap: 14px; flex-wrap: wrap;
     }
     .stat {
-      background: var(--paper); border: 3px solid var(--ink); box-shadow: var(--shadow-sm);
-      padding: 10px 16px; font-size: 13px;
+      background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      padding: 10px 16px; font-size: 13px; border-radius: 12px;
     }
     .stat b { font-size: 20px; display: block; }
 
     /* 分布条形图 */
     .chart {
-      margin-top: 16px; background: var(--cream); border: 4px solid var(--ink);
-      box-shadow: var(--shadow); padding: 16px 18px;
+      margin-top: 16px; background: var(--paper); border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm); padding: 16px 18px; border-radius: 14px;
     }
     .chart h2 { font-size: 14px; margin: 0 0 12px; }
     .row { margin: 6px 0; }
@@ -70,18 +74,18 @@
     .row summary::-webkit-details-marker { display: none; }
     .row .name { width: 6.5em; flex-shrink: 0; font-size: 13px; font-weight: 700; text-align: right; }
     /* 类目名是链接:点它跳到这一类的问题列表,展开只看三条样例 */
-    .row .name a { color: inherit; text-decoration: none; border-bottom: 2px solid var(--fur); }
-    .row .name a:hover { background: var(--fur); }
+    .row .name a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--fur); }
+    .row .name a:hover { color: var(--fur); }
     .row.zero .name a { border-bottom-color: var(--muted); }
     .samples .all {
       display: inline-block; margin-top: 7px; font-size: 12px; text-decoration: none;
-      color: var(--ink); border: 3px solid var(--ink); background: var(--cream);
-      padding: 2px 9px; box-shadow: 2px 2px 0 var(--ink); font-weight: 700;
+      color: var(--ink); border: 1px solid var(--line); background: var(--cream);
+      padding: 2px 9px; box-shadow: var(--shadow-sm); font-weight: 700;
     }
-    .row .track { flex: 1; background: var(--paper); border: 2px solid var(--ink); height: 22px; position: relative; }
+    .row .track { flex: 1; background: #eef2f8; border: 0; height: 20px; position: relative; border-radius: 999px; overflow: hidden; }
     .row .bar {
-      display: block; height: 100%; background: var(--fur); border-right: 2px solid var(--ink);
-      min-width: 2px; transition: width .4s;
+      display: block; height: 100%; background: linear-gradient(90deg, #2f6bff, #7c5cff); border-right: 0;
+      min-width: 2px; transition: width .4s; border-radius: 999px;
     }
     .row.zero .bar { display: none; }
     .row.zero { opacity: .45; }
@@ -91,13 +95,13 @@
     .row.top1 .bar { background: var(--coral); }
     .samples {
       margin: 6px 0 10px calc(6.5em + 10px); font-size: 12.5px; color: var(--ink);
-      background: var(--paper); border: 2px dashed var(--ink); padding: 8px 12px;
+      background: var(--paper); border: 1px dashed var(--line); padding: 8px 12px; border-radius: 10px;
     }
     .samples div { margin: 2px 0; }
     .samples .none { color: var(--muted); }
     .hint { margin-top: 10px; font-size: 12px; color: var(--muted); }
     .err {
-      margin-top: 16px; background: var(--paper); border: 3px solid var(--error);
+      margin-top: 16px; background: var(--paper); border: 1px solid var(--error);
       color: var(--error); padding: 10px 14px; font-size: 13px; display: none;
     }
   </style>
