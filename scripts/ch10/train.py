@@ -2,9 +2,11 @@
 运行:make ch10-train。设备自适应 cuda→mps→cpu(Trainer 自动挑);正则化 weight_decay + 早停盯验证集 micro-F1。
 HF 下载不通时:HF_ENDPOINT=https://hf-mirror.com make ch10-train。"""
 import json
+import os
 import pathlib
 
 import numpy as np
+import torch
 from sklearn.metrics import f1_score
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           EarlyStoppingCallback, Trainer, TrainerCallback,
@@ -12,9 +14,13 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
 
 from app.core.taxonomy import ID2LABEL, LABEL2ID, NUM_CLASSES
 
-BASE = "hfl/chinese-roberta-wwm-ext"
+# CH10_BASE 可指向已有微调产物目录做热启动续训(大 batch 步数少、首轮欠训时接着练),
+# CH10_EPOCHS 覆盖训练轮数;默认仍是基座从头微调 8 轮
+BASE = os.getenv("CH10_BASE", "hfl/chinese-roberta-wwm-ext")
+EPOCHS = int(os.getenv("CH10_EPOCHS", "8"))
 DATA = pathlib.Path("data/ch10/dataset")
 OUT = pathlib.Path("data/ch10/model")
+SNAPSHOT = pathlib.Path("data/ch10/checkpoints/best")   # 训练中途的最优权重备份
 
 
 def load_jsonl(path: pathlib.Path) -> list[dict]:
@@ -22,8 +28,10 @@ def load_jsonl(path: pathlib.Path) -> list[dict]:
 
 
 def encode(samples: list[dict], tokenizer) -> list[dict]:
+    # max_length=64:语料 p99 仅 51 字(实测分布),64 token 覆盖 99% 样本;
+    # 本机 CPU 训练基准(seq128→64 计算减半),配合大 batch 吞吐翻倍
     enc = tokenizer([s["text"] for s in samples], truncation=True,
-                    padding="max_length", max_length=128)
+                    padding="max_length", max_length=64)
     items = []
     for i, s in enumerate(samples):
         vec = [0.0] * NUM_CLASSES                 # float 向量:BCEWithLogitsLoss 要求
@@ -44,9 +52,10 @@ def compute_metrics(eval_pred):
 
 
 class BestInMemory(TrainerCallback):
-    """最优权重快照进内存,全程零磁盘 checkpoint。
-    本机磁盘只剩几百 MB:Trainer 的 save/rotate 峰值要 2-3 份权重(实测两次撞满盘),
-    改为 on_evaluate 时把更优的 state_dict 复制到 CPU 内存,训练完回填、只落一次盘。"""
+    """最优权重快照:on_evaluate 时把更优的 state_dict 复制到 CPU 内存,训练完回填、只落一次盘
+    (Trainer 原生 save/rotate 峰值要 2-3 份权重,实测两次撞满盘)。
+    同时把这份最优权重写到 SNAPSHOT:训练中途断电/重启只丢当前这一轮,
+    之后 CH10_BASE 指向 SNAPSHOT 即可接着练,不必从头再来。"""
 
     def __init__(self, model):
         self.model = model
@@ -59,9 +68,14 @@ class BestInMemory(TrainerCallback):
             self.best_metric = score
             self.best_state = {k: v.detach().to("cpu", copy=True)
                                for k, v in self.model.state_dict().items()}
+            SNAPSHOT.mkdir(parents=True, exist_ok=True)
+            self.model.save_pretrained(SNAPSHOT)
 
 
 def main() -> None:
+    # 本机 CPU 基准:8 线程最优(16 线程 SMT 争用反而慢 40%),batch 64 是吞吐甜点
+    # (16→64 单步 30s→13s,8.3 分钟/epoch;batch 128 因缓存压力回落)
+    torch.set_num_threads(8)
     tokenizer = AutoTokenizer.from_pretrained(BASE)
     model = AutoModelForSequenceClassification.from_pretrained(
         BASE, num_labels=NUM_CLASSES, problem_type="multi_label_classification",
@@ -73,9 +87,9 @@ def main() -> None:
         eval_strategy="epoch",                    # v5 参数名,不是 evaluation_strategy
         save_strategy="no",                       # 零磁盘 checkpoint,最优权重走 BestInMemory
         learning_rate=2e-5,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=64,
-        num_train_epochs=8,
+        per_device_train_batch_size=64,
+        per_device_eval_batch_size=128,
+        num_train_epochs=EPOCHS,
         weight_decay=0.01,                        # 正则化防过拟合
         metric_for_best_model="micro_f1",         # EarlyStopping 盯它
         greater_is_better=True,
