@@ -55,6 +55,8 @@ JOBS: dict[str, JobSpec] = {
                 "需 mysql + Milvus + 聊天上游,分钟级", heavy=True),
         JobSpec("calibrate-confidence", "置信度阈值校准", ("make", "calibrate-confidence"),
                 "需 Milvus + 已建库 + 重排上游,分钟级", heavy=True),
+        JobSpec("monitor-gate", "证据闸体检(库外放行率)", ("make", "monitor-gate"),
+                "需 Milvus + 已建库 + 重排上游,分钟级", heavy=True),
         # ch10 分类器
         JobSpec("ch10-golden", "黄金样例闸", ("make", "ch10-golden"), "需聊天上游"),
         JobSpec("ch10-corpus", "语料流水线", ("make", "ch10-corpus"),

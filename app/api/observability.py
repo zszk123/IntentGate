@@ -31,8 +31,12 @@ router = APIRouter(prefix="/api/observability")
 REPORT_DIR = pathlib.Path(__file__).resolve().parents[2] / "data/ch09/reports"
 COST = REPORT_DIR / "cost_by_intent.json"
 CALIB = REPORT_DIR / "confidence_calibration.json"
+GATE = REPORT_DIR / "gate_monitor.json"
+GATE_HISTORY = REPORT_DIR / "gate_monitor.jsonl"
 TREND_NOTE = REPORT_DIR / "eval_trend_note.json"
-COST_JOB, TREND_JOB, CALIB_JOB = "cost-report", "eval-flywheel", "calibrate-confidence"
+COST_JOB, TREND_JOB, CALIB_JOB, GATE_JOB = ("cost-report", "eval-flywheel",
+                                           "calibrate-confidence", "monitor-gate")
+GATE_HISTORY_LIMIT = 30           # 趋势最多回看三十次体检:再长也读不出漂移
 TREND_LIMIT = 10                  # 趋势看最近十轮:再多一屏也读不出走向
 # recall_at_10 是改口径之前的老键,历史那几轮还在库里,一起列出来页面才画得全
 METRIC_NAMES = ("recall_at_5", "recall_at_10", "mrr", "faithfulness", "refusal_rate")
@@ -75,6 +79,29 @@ def _trend_note(latest_run_id: int) -> str | None:
     """趋势那句注只在它描述的轮次还是最新一轮时才作数,过期的宁可不显示。"""
     note = _read(TREND_NOTE) or {}
     return note.get("note") if note.get("run_id") == latest_run_id else None
+
+
+def _gate_block() -> dict:
+    """证据闸体检:同一套应拒题每次重放一遍,看现在这条线还漏不漏。
+    与校准块的分工——那块回答「线该划在哪」,这块回答「现在划的这条还守不守得住」。"""
+    block = _block(GATE_JOB, "make monitor-gate",
+                   "还没体检过。按「重跑 证据闸体检」把应拒题重放一遍,才知道现在这条线漏不漏。")
+    latest = _read(GATE)
+    if latest is None:
+        return block
+    history = []
+    try:
+        history = [json.loads(ln) for ln in GATE_HISTORY.read_text(encoding="utf-8").splitlines()
+                   if ln.strip()][-GATE_HISTORY_LIMIT:]
+    except Exception:
+        history = []          # 时序文件缺了不影响最新一份:趋势是增强,不是必要条件
+    return block | {
+        "present": True, "status": "ok",
+        "latest": latest, "history": history,
+        "read_note": (latest.get("read_notes") or {}).get("gate_monitor"),
+        "hint": None if latest.get("verdict", {}).get("level") != "alert" else
+                "这条线已经漏了库外题,按下面建议回填阈值后重跑一次确认放行率归零。",
+    }
 
 
 async def _trend_block() -> dict:
@@ -121,4 +148,4 @@ def _calibration_block() -> dict:
 @router.get("/overview")
 async def overview() -> dict:
     return {"cost": _cost_block(), "trend": await _trend_block(),
-            "calibration": _calibration_block()}
+            "gate": _gate_block(), "calibration": _calibration_block()}

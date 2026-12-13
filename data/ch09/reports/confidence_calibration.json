@@ -1,93 +1,206 @@
 {
  "meta": {
-  "generated_at": "2026-07-20 09:34",
+  "generated_at": "2026-12-14 00:16",
   "strategy": "hybrid_rerank",
   "dataset": "tests/data/eval_ch04.jsonl",
-  "n_answerable": 60,
-  "n_absent": 20,
-  "recovered_from": "dev-notes/ch09-confidence-calibration.txt(同一轮 make calibrate-confidence 的输出,扫描表只留了打印的那些点)"
+  "n_answerable": 180,
+  "n_absent": 60
  },
  "distribution": {
   "answerable": {
-   "n": 60,
-   "min": 0.034,
-   "p25": 0.489,
+   "n": 180,
+   "min": 0.012,
+   "p25": 0.51,
    "p50": 0.715,
-   "p75": 0.781,
-   "max": 0.856
+   "p75": 0.768,
+   "max": 0.918
   },
   "absent": {
-   "n": 20,
-   "min": 0.002,
+   "n": 60,
+   "min": 0.001,
    "p25": 0.101,
-   "p50": 0.105,
-   "p75": 0.132,
-   "max": 0.251
+   "p50": 0.102,
+   "p75": 0.111,
+   "max": 0.287
   }
  },
  "scan": [
   {
    "t": 0.05,
+   "pass_rate": 0.989,
+   "leak_rate": 0.967,
+   "youden_j": 0.022
+  },
+  {
+   "t": 0.06,
    "pass_rate": 0.983,
-   "leak_rate": 0.9,
-   "youden_j": 0.083
+   "leak_rate": 0.967,
+   "youden_j": 0.017
+  },
+  {
+   "t": 0.07,
+   "pass_rate": 0.978,
+   "leak_rate": 0.967,
+   "youden_j": 0.011
+  },
+  {
+   "t": 0.08,
+   "pass_rate": 0.978,
+   "leak_rate": 0.967,
+   "youden_j": 0.011
+  },
+  {
+   "t": 0.09,
+   "pass_rate": 0.972,
+   "leak_rate": 0.967,
+   "youden_j": 0.006
   },
   {
    "t": 0.1,
-   "pass_rate": 0.983,
-   "leak_rate": 0.9,
-   "youden_j": 0.083
+   "pass_rate": 0.972,
+   "leak_rate": 0.967,
+   "youden_j": 0.006
   },
   {
    "t": 0.11,
    "pass_rate": 0.967,
-   "leak_rate": 0.35,
-   "youden_j": 0.617
+   "leak_rate": 0.25,
+   "youden_j": 0.717
   },
   {
    "t": 0.12,
-   "pass_rate": 0.95,
-   "leak_rate": 0.3,
-   "youden_j": 0.65
+   "pass_rate": 0.961,
+   "leak_rate": 0.183,
+   "youden_j": 0.778
   },
   {
    "t": 0.13,
-   "pass_rate": 0.95,
-   "leak_rate": 0.25,
-   "youden_j": 0.7
+   "pass_rate": 0.961,
+   "leak_rate": 0.15,
+   "youden_j": 0.811
   },
   {
    "t": 0.14,
-   "pass_rate": 0.933,
-   "leak_rate": 0.2,
-   "youden_j": 0.733
+   "pass_rate": 0.956,
+   "leak_rate": 0.133,
+   "youden_j": 0.822
   },
   {
    "t": 0.15,
+   "pass_rate": 0.95,
+   "leak_rate": 0.117,
+   "youden_j": 0.833
+  },
+  {
+   "t": 0.16,
+   "pass_rate": 0.939,
+   "leak_rate": 0.117,
+   "youden_j": 0.822
+  },
+  {
+   "t": 0.17,
    "pass_rate": 0.933,
-   "leak_rate": 0.15,
-   "youden_j": 0.783
+   "leak_rate": 0.05,
+   "youden_j": 0.883
+  },
+  {
+   "t": 0.18,
+   "pass_rate": 0.922,
+   "leak_rate": 0.05,
+   "youden_j": 0.872
+  },
+  {
+   "t": 0.19,
+   "pass_rate": 0.917,
+   "leak_rate": 0.05,
+   "youden_j": 0.867
   },
   {
    "t": 0.2,
-   "pass_rate": 0.917,
-   "leak_rate": 0.1,
+   "pass_rate": 0.906,
+   "leak_rate": 0.05,
+   "youden_j": 0.856
+  },
+  {
+   "t": 0.21,
+   "pass_rate": 0.894,
+   "leak_rate": 0.05,
+   "youden_j": 0.844
+  },
+  {
+   "t": 0.22,
+   "pass_rate": 0.883,
+   "leak_rate": 0.05,
+   "youden_j": 0.833
+  },
+  {
+   "t": 0.23,
+   "pass_rate": 0.867,
+   "leak_rate": 0.05,
    "youden_j": 0.817
+  },
+  {
+   "t": 0.24,
+   "pass_rate": 0.85,
+   "leak_rate": 0.017,
+   "youden_j": 0.833
   },
   {
    "t": 0.25,
    "pass_rate": 0.85,
-   "leak_rate": 0.05,
-   "youden_j": 0.8
+   "leak_rate": 0.017,
+   "youden_j": 0.833
   },
   {
    "t": 0.26,
-   "pass_rate": 0.85,
+   "pass_rate": 0.844,
+   "leak_rate": 0.017,
+   "youden_j": 0.828
+  },
+  {
+   "t": 0.27,
+   "pass_rate": 0.839,
+   "leak_rate": 0.017,
+   "youden_j": 0.822
+  },
+  {
+   "t": 0.28,
+   "pass_rate": 0.828,
+   "leak_rate": 0.017,
+   "youden_j": 0.811
+  },
+  {
+   "t": 0.29,
+   "pass_rate": 0.828,
    "leak_rate": 0.0,
-   "youden_j": 0.85
+   "youden_j": 0.828
   },
   {
    "t": 0.3,
+   "pass_rate": 0.817,
+   "leak_rate": 0.0,
+   "youden_j": 0.817
+  },
+  {
+   "t": 0.31,
+   "pass_rate": 0.817,
+   "leak_rate": 0.0,
+   "youden_j": 0.817
+  },
+  {
+   "t": 0.32,
+   "pass_rate": 0.817,
+   "leak_rate": 0.0,
+   "youden_j": 0.817
+  },
+  {
+   "t": 0.33,
+   "pass_rate": 0.817,
+   "leak_rate": 0.0,
+   "youden_j": 0.817
+  },
+  {
+   "t": 0.34,
    "pass_rate": 0.817,
    "leak_rate": 0.0,
    "youden_j": 0.817
@@ -99,28 +212,148 @@
    "youden_j": 0.817
   },
   {
+   "t": 0.36,
+   "pass_rate": 0.817,
+   "leak_rate": 0.0,
+   "youden_j": 0.817
+  },
+  {
+   "t": 0.37,
+   "pass_rate": 0.806,
+   "leak_rate": 0.0,
+   "youden_j": 0.806
+  },
+  {
+   "t": 0.38,
+   "pass_rate": 0.806,
+   "leak_rate": 0.0,
+   "youden_j": 0.806
+  },
+  {
+   "t": 0.39,
+   "pass_rate": 0.8,
+   "leak_rate": 0.0,
+   "youden_j": 0.8
+  },
+  {
    "t": 0.4,
+   "pass_rate": 0.8,
+   "leak_rate": 0.0,
+   "youden_j": 0.8
+  },
+  {
+   "t": 0.41,
+   "pass_rate": 0.789,
+   "leak_rate": 0.0,
+   "youden_j": 0.789
+  },
+  {
+   "t": 0.42,
    "pass_rate": 0.783,
    "leak_rate": 0.0,
    "youden_j": 0.783
   },
   {
+   "t": 0.43,
+   "pass_rate": 0.772,
+   "leak_rate": 0.0,
+   "youden_j": 0.772
+  },
+  {
+   "t": 0.44,
+   "pass_rate": 0.772,
+   "leak_rate": 0.0,
+   "youden_j": 0.772
+  },
+  {
    "t": 0.45,
+   "pass_rate": 0.772,
+   "leak_rate": 0.0,
+   "youden_j": 0.772
+  },
+  {
+   "t": 0.46,
    "pass_rate": 0.767,
    "leak_rate": 0.0,
    "youden_j": 0.767
   },
   {
+   "t": 0.47,
+   "pass_rate": 0.761,
+   "leak_rate": 0.0,
+   "youden_j": 0.761
+  },
+  {
+   "t": 0.48,
+   "pass_rate": 0.756,
+   "leak_rate": 0.0,
+   "youden_j": 0.756
+  },
+  {
+   "t": 0.49,
+   "pass_rate": 0.756,
+   "leak_rate": 0.0,
+   "youden_j": 0.756
+  },
+  {
    "t": 0.5,
+   "pass_rate": 0.75,
+   "leak_rate": 0.0,
+   "youden_j": 0.75
+  },
+  {
+   "t": 0.51,
+   "pass_rate": 0.75,
+   "leak_rate": 0.0,
+   "youden_j": 0.75
+  },
+  {
+   "t": 0.52,
+   "pass_rate": 0.744,
+   "leak_rate": 0.0,
+   "youden_j": 0.744
+  },
+  {
+   "t": 0.53,
+   "pass_rate": 0.744,
+   "leak_rate": 0.0,
+   "youden_j": 0.744
+  },
+  {
+   "t": 0.54,
+   "pass_rate": 0.739,
+   "leak_rate": 0.0,
+   "youden_j": 0.739
+  },
+  {
+   "t": 0.55,
+   "pass_rate": 0.739,
+   "leak_rate": 0.0,
+   "youden_j": 0.739
+  },
+  {
+   "t": 0.56,
+   "pass_rate": 0.739,
+   "leak_rate": 0.0,
+   "youden_j": 0.739
+  },
+  {
+   "t": 0.57,
    "pass_rate": 0.733,
    "leak_rate": 0.0,
    "youden_j": 0.733
   },
   {
-   "t": 0.55,
-   "pass_rate": 0.717,
+   "t": 0.58,
+   "pass_rate": 0.728,
    "leak_rate": 0.0,
-   "youden_j": 0.717
+   "youden_j": 0.728
+  },
+  {
+   "t": 0.59,
+   "pass_rate": 0.722,
+   "leak_rate": 0.0,
+   "youden_j": 0.722
   },
   {
    "t": 0.6,
@@ -129,10 +362,58 @@
    "youden_j": 0.717
   },
   {
-   "t": 0.65,
-   "pass_rate": 0.667,
+   "t": 0.61,
+   "pass_rate": 0.717,
    "leak_rate": 0.0,
-   "youden_j": 0.667
+   "youden_j": 0.717
+  },
+  {
+   "t": 0.62,
+   "pass_rate": 0.689,
+   "leak_rate": 0.0,
+   "youden_j": 0.689
+  },
+  {
+   "t": 0.63,
+   "pass_rate": 0.683,
+   "leak_rate": 0.0,
+   "youden_j": 0.683
+  },
+  {
+   "t": 0.64,
+   "pass_rate": 0.672,
+   "leak_rate": 0.0,
+   "youden_j": 0.672
+  },
+  {
+   "t": 0.65,
+   "pass_rate": 0.656,
+   "leak_rate": 0.0,
+   "youden_j": 0.656
+  },
+  {
+   "t": 0.66,
+   "pass_rate": 0.639,
+   "leak_rate": 0.0,
+   "youden_j": 0.639
+  },
+  {
+   "t": 0.67,
+   "pass_rate": 0.622,
+   "leak_rate": 0.0,
+   "youden_j": 0.622
+  },
+  {
+   "t": 0.68,
+   "pass_rate": 0.611,
+   "leak_rate": 0.0,
+   "youden_j": 0.611
+  },
+  {
+   "t": 0.69,
+   "pass_rate": 0.589,
+   "leak_rate": 0.0,
+   "youden_j": 0.589
   },
   {
    "t": 0.7,
@@ -141,25 +422,145 @@
    "youden_j": 0.55
   },
   {
-   "t": 0.75,
-   "pass_rate": 0.333,
+   "t": 0.71,
+   "pass_rate": 0.511,
    "leak_rate": 0.0,
-   "youden_j": 0.333
+   "youden_j": 0.511
+  },
+  {
+   "t": 0.72,
+   "pass_rate": 0.472,
+   "leak_rate": 0.0,
+   "youden_j": 0.472
+  },
+  {
+   "t": 0.73,
+   "pass_rate": 0.422,
+   "leak_rate": 0.0,
+   "youden_j": 0.422
+  },
+  {
+   "t": 0.74,
+   "pass_rate": 0.356,
+   "leak_rate": 0.0,
+   "youden_j": 0.356
+  },
+  {
+   "t": 0.75,
+   "pass_rate": 0.317,
+   "leak_rate": 0.0,
+   "youden_j": 0.317
+  },
+  {
+   "t": 0.76,
+   "pass_rate": 0.272,
+   "leak_rate": 0.0,
+   "youden_j": 0.272
+  },
+  {
+   "t": 0.77,
+   "pass_rate": 0.244,
+   "leak_rate": 0.0,
+   "youden_j": 0.244
+  },
+  {
+   "t": 0.78,
+   "pass_rate": 0.239,
+   "leak_rate": 0.0,
+   "youden_j": 0.239
+  },
+  {
+   "t": 0.79,
+   "pass_rate": 0.228,
+   "leak_rate": 0.0,
+   "youden_j": 0.228
   },
   {
    "t": 0.8,
-   "pass_rate": 0.2,
+   "pass_rate": 0.178,
    "leak_rate": 0.0,
-   "youden_j": 0.2
+   "youden_j": 0.178
   },
   {
-   "t": 0.85,
+   "t": 0.81,
+   "pass_rate": 0.144,
+   "leak_rate": 0.0,
+   "youden_j": 0.144
+  },
+  {
+   "t": 0.82,
+   "pass_rate": 0.128,
+   "leak_rate": 0.0,
+   "youden_j": 0.128
+  },
+  {
+   "t": 0.83,
    "pass_rate": 0.1,
    "leak_rate": 0.0,
    "youden_j": 0.1
   },
   {
+   "t": 0.84,
+   "pass_rate": 0.1,
+   "leak_rate": 0.0,
+   "youden_j": 0.1
+  },
+  {
+   "t": 0.85,
+   "pass_rate": 0.072,
+   "leak_rate": 0.0,
+   "youden_j": 0.072
+  },
+  {
+   "t": 0.86,
+   "pass_rate": 0.044,
+   "leak_rate": 0.0,
+   "youden_j": 0.044
+  },
+  {
+   "t": 0.87,
+   "pass_rate": 0.017,
+   "leak_rate": 0.0,
+   "youden_j": 0.017
+  },
+  {
+   "t": 0.88,
+   "pass_rate": 0.011,
+   "leak_rate": 0.0,
+   "youden_j": 0.011
+  },
+  {
+   "t": 0.89,
+   "pass_rate": 0.011,
+   "leak_rate": 0.0,
+   "youden_j": 0.011
+  },
+  {
    "t": 0.9,
+   "pass_rate": 0.006,
+   "leak_rate": 0.0,
+   "youden_j": 0.006
+  },
+  {
+   "t": 0.91,
+   "pass_rate": 0.006,
+   "leak_rate": 0.0,
+   "youden_j": 0.006
+  },
+  {
+   "t": 0.92,
+   "pass_rate": 0.0,
+   "leak_rate": 0.0,
+   "youden_j": 0.0
+  },
+  {
+   "t": 0.93,
+   "pass_rate": 0.0,
+   "leak_rate": 0.0,
+   "youden_j": 0.0
+  },
+  {
+   "t": 0.94,
    "pass_rate": 0.0,
    "leak_rate": 0.0,
    "youden_j": 0.0
@@ -172,12 +573,12 @@
   }
  ],
  "recommended": {
-  "threshold": 0.26,
-  "youden_j": 0.85,
-  "pass_rate": 0.85,
-  "leak_rate": 0.0
+  "threshold": 0.17,
+  "youden_j": 0.883,
+  "pass_rate": 0.933,
+  "leak_rate": 0.05
  },
  "read_notes": {
-  "confidence_calibration": "线定在 0.26 是因为可答通过率 0.85 且应拒放行率 0.0,往左挪到 0.2 应拒放行率就变 0.1,往右挪到 0.3 可答通过率就掉到 0.817,所以调阈值时看这条线怎么平衡放行和误拦的代价就行。"
+  "confidence_calibration": "线定在 0.17,可答通过率 93.3%,应拒放行率 5%,再往右挪到 0.2,可答通过率掉到 90.6%,但应拒放行率还是 5%,所以这附近就是最优,往左放到 0.1 应拒放行率会飙到 96.7%,别动它。"
  }
 }

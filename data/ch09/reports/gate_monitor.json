@@ -1,0 +1,62 @@
+{
+ "ran_at": "2026-12-14T00:40:05",
+ "date": "2026-12-14",
+ "dataset": {
+  "total": 300,
+  "answerable": 180,
+  "absent": 60
+ },
+ "in_use_threshold": 0.26,
+ "at_in_use": {
+  "threshold": 0.26,
+  "pass_rate": 0.844,
+  "false_block_rate": 0.156,
+  "leak_rate": 0.017,
+  "leaked": 1,
+  "blocked": 28
+ },
+ "recommended": {
+  "threshold": 0.31,
+  "pass_rate": 0.817,
+  "false_block_rate": 0.183,
+  "leak_rate": 0.0,
+  "leaked": 0,
+  "blocked": 33
+ },
+ "recommended_threshold": 0.31,
+ "distribution": {
+  "answerable": {
+   "n": 180,
+   "min": 0.012,
+   "p25": 0.51,
+   "p50": 0.714,
+   "p75": 0.767,
+   "p95": 0.855,
+   "max": 0.917
+  },
+  "absent": {
+   "n": 60,
+   "min": 0.001,
+   "p25": 0.101,
+   "p50": 0.102,
+   "p75": 0.111,
+   "p95": 0.239,
+   "max": 0.287
+  }
+ },
+ "verdict": {
+  "level": "alert",
+  "reasons": [
+   "在用阈值 0.26 下库外题放行了 1 条"
+  ],
+  "advice": "回填 app/config.py 的 evidence_confidence_threshold = 0.31,再跑一次 make monitor-gate 确认放行率归零"
+ },
+ "rules": {
+  "safety_margin": 0.02,
+  "drift_alert": 0.05,
+  "false_block_watch": 0.25
+ },
+ "read_notes": {
+  "gate_monitor": "现在这条线库外放行率是 0.017,放行了 1 道题,但应拒题最高分已经到 0.287,比在用的 0.26 高,推荐阈值 0.31 才能做到库外零放行,所以该回填 app/config.py 把阈值换到 0.31。"
+ }
+}

@@ -73,7 +73,7 @@
   <div class="wrap">
     <div class="topbar">
       <h1>观测与成本</h1>
-      <span class="sub">钱花在哪类问题上 · 指标有没有劣化 · 兜底阈值怎么定的</span>
+      <span class="sub">钱花在哪类问题上 · 指标有没有劣化 · 闸线漏没漏 · 兜底阈值怎么定的</span>
       <span class="spacer"></span>
       <button class="btn" id="refreshBtn">刷新</button>
     </div>
@@ -274,7 +274,65 @@
       return p;
     }
 
-    /* ---- 03 置信度阈值校准 ---- */
+    /* ---- 03 证据闸每日体检 ---- */
+    function gatePanel(d) {
+      const p = el("div", "panel");
+      panelHead(p, "证据闸每日体检", ["宁可多拦", "info"],
+        "知识库越涨,库外问题在检索里越容易被「撞」出高分,同一道闸就会开始漏。"
+        + "这里每天拿固定那批库外题重放一遍,漏一条就算告警——漏进来的那条会被当成有据可答,"
+        + "可能就是一个假承诺。");
+      if (!d.present) {
+        p.appendChild(missingBox(d.hint));
+        jobFoot(p, d);
+        return p;
+      }
+      const L = d.latest, U = L.at_in_use, V = L.verdict;
+      const LEVEL = { alert: "告警", watch: "关注", ok: "正常" };
+      const TONE = { alert: "var(--error)", watch: "#b54708", ok: "#067647" };
+      const banner = el("div", "note");
+      const h3 = el("h3", null, "判定:" + (LEVEL[V.level] || V.level));
+      h3.style.color = TONE[V.level] || "var(--ink)";
+      banner.appendChild(h3);
+      banner.appendChild(el("p", null, V.reasons.join(";") + "。" + V.advice));
+      p.appendChild(banner);
+
+      p.appendChild(kpis([
+        { label: "库外放行率", val: pct(U.leak_rate),
+          sub: U.leaked + " 条该拒的被放进来答 · 红线上限 0" },
+        { label: "可答误拦率", val: pct(U.false_block_rate),
+          sub: U.blocked + " 条库里有答案却被拦 · 走兜底进问题池" },
+        { label: "在用阈值", val: Number(L.in_use_threshold).toFixed(2),
+          sub: "零放行线建议 " + Number(L.recommended_threshold).toFixed(2) },
+        { label: "最近体检", val: (L.ran_at || "").slice(5, 16).replace("T", " "),
+          sub: L.dataset.answerable + " 可答 + " + L.dataset.absent + " 应拒" },
+      ]));
+
+      if (d.history && d.history.length) {
+        const rows = d.history.slice().reverse().map((h) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", null, h.date));
+          tr.appendChild(el("td", "num", Number(h.in_use_threshold).toFixed(2)));
+          tr.appendChild(el("td", "num" + (h.leak_rate > 0 ? " down" : ""), pct(h.leak_rate)));
+          tr.appendChild(el("td", "num", pct(h.false_block_rate)));
+          tr.appendChild(el("td", "num", Number(h.recommended_threshold).toFixed(2)));
+          tr.appendChild(el("td", null, LEVEL[h.level] || h.level));
+          return tr;
+        });
+        p.appendChild(el("div", "subhead", "最近 " + d.history.length + " 次体检(新在上)"));
+        p.appendChild(table(["日期", "在用阈值", "库外放行率", "可答误拦率", "推荐阈值", "判定"], rows));
+      }
+
+      const read = el("div", "read");
+      read.innerHTML = readNoteHtml(d.read_note,
+        "放行率只要不是 <b>0</b> 就该抬阈值:漏进来的那条会被当成有据可答,"
+        + "编出退换货时限或赔付金额就是真金白银的损失。误拦的多走兜底进问题池,补进知识库就变燃料。"
+        + "知识库每扩容一次,当天就该跑一次体检。");
+      p.appendChild(read);
+      jobFoot(p, d);
+      return p;
+    }
+
+    /* ---- 04 置信度阈值校准 ---- */
     function scanChart(svg, scan, pick, inUse) {
       const W = 720, H = 300, M = { l: 42, r: 14, t: 16, b: 46 };
       const plotW = W - M.l - M.r, plotH = H - M.t - M.b, y0 = M.t + plotH;
@@ -399,6 +457,7 @@
         body.innerHTML = "";
         body.appendChild(costPanel(d.cost));
         body.appendChild(trendPanel(d.trend));
+        body.appendChild(gatePanel(d.gate));
         body.appendChild(calibrationPanel(d.calibration));
       } catch (e) {
         body.innerHTML = "";
