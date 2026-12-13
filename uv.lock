@@ -1242,7 +1242,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mewhelp"
+name = "intentgate"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

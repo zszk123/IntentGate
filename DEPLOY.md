@@ -1,4 +1,4 @@
-# MewHelp 部署任务书
+# IntentGate 部署任务书
 
 这份文件是写给 AI 编程助手执行的。把它交给 Claude Code、Cursor 之类的工具，说一句
 「按 DEPLOY.md 把项目部署起来」就行，它会自己走完下面的步骤。
@@ -9,7 +9,7 @@
 
 ## 目标
 
-在本机把 MewHelp 跑起来，最终验收标准只有一条：
+在本机把 IntentGate 跑起来，最终验收标准只有一条：
 
 **浏览器打开 <http://localhost:8000>，问「订单 1001 的物流到哪了」，能看到回答，
 并且回答上方出现两个工具调用标记（`query_order` 和 `query_logistics`）。**

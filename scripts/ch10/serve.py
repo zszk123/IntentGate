@@ -15,7 +15,7 @@ from scripts.ch10.inference_lib import apply_threshold, resolve_threshold
 
 DIR = pathlib.Path("data/ch10/onnx")
 
-app = FastAPI(title="mewhelp ch10 topic classifier")
+app = FastAPI(title="IntentGate topic classifier")
 _sess = ort.InferenceSession(str(DIR / "model.onnx"), providers=["CPUExecutionProvider"])
 _tok = Tokenizer.from_file(str(DIR / "tokenizer.json"))
 _tok.enable_truncation(max_length=128)

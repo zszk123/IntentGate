@@ -22,7 +22,7 @@
 
 ## 权威来源
 - spec:`docs/superpowers/specs/2026-07-15-ch05-workflow-agent-design.md`
-- 章节:`mewhelp-course/ch05-workflow-agent/README.md`
+- 需求:本章原始需求说明
 
 ---
 
