@@ -11,7 +11,7 @@ from sklearn.metrics import multilabel_confusion_matrix, precision_recall_fscore
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from app.core.taxonomy import LABEL2ID, NUM_CLASSES, SEVERITY, TOPIC_NAMES
-from scripts.ch10.inference_lib import apply_threshold
+from scripts.ch10.inference_lib import apply_threshold, resolve_threshold
 
 MODEL_DIR = pathlib.Path("data/ch10/model")
 TEST = pathlib.Path("data/ch10/dataset/test.jsonl")
@@ -25,7 +25,7 @@ def pick_device() -> str:
     return "mps" if torch.backends.mps.is_available() else "cpu"
 
 
-def predict(model, tokenizer, texts: list[str], threshold: float, device: str) -> np.ndarray:
+def predict(model, tokenizer, texts: list[str], threshold: float | np.ndarray, device: str) -> np.ndarray:
     model.eval()
     probs_all = []
     with torch.no_grad():
@@ -40,7 +40,8 @@ def main() -> None:
     device = pick_device()
     tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR).to(device)
-    threshold = json.loads((MODEL_DIR / "threshold.json").read_text())["threshold"]
+    threshold_config = json.loads((MODEL_DIR / "threshold.json").read_text(encoding="utf-8"))
+    threshold = resolve_threshold(threshold_config)
     samples = [json.loads(l) for l in TEST.read_text(encoding="utf-8").splitlines() if l.strip()]
     texts = [s["text"] for s in samples]
     gold = np.zeros((len(samples), NUM_CLASSES), dtype=int)
@@ -58,7 +59,8 @@ def main() -> None:
 
     REPORTS.mkdir(parents=True, exist_ok=True)
     lines = ["# ch10 分类器评测报告(留出测试集)", "",
-             f"测试集 {len(samples)} 条;判定阈值 {threshold}(验证集扫描所得)。", "",
+             f"测试集 {len(samples)} 条;全局判定阈值 {threshold_config['threshold']}(验证集扫描所得)。",
+             f"逐类阈值覆盖:{json.dumps(threshold_config.get('class_thresholds', {}), ensure_ascii=False)}", "",
              f"**micro**: P={micro_p:.3f} R={micro_r:.3f} F1={micro_f1:.3f}  |  "
              f"**macro**: P={macro_p:.3f} R={macro_r:.3f} F1={macro_f1:.3f}", "",
              "## 每类指标(容错红线:严档 F1 ≥ 0.9,中档 ≥ 0.8,宽档不设线)", "",
@@ -100,7 +102,8 @@ def main() -> None:
     report = {
         "ran_at": dt.datetime.now().isoformat(timespec="seconds"),
         "test_size": len(samples),
-        "threshold": threshold,
+        "threshold": threshold_config["threshold"],
+        "class_thresholds": threshold_config.get("class_thresholds", {}),
         "red_lines": RED_LINES,
         "micro": {"p": round(float(micro_p), 4), "r": round(float(micro_r), 4),
                   "f1": round(float(micro_f1), 4)},

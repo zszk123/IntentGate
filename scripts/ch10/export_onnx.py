@@ -12,6 +12,8 @@ import onnxruntime as ort
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+from scripts.ch10.inference_lib import apply_threshold, resolve_threshold
+
 MODEL_DIR = pathlib.Path("data/ch10/model")
 OUT = pathlib.Path("data/ch10/onnx")
 TEST = pathlib.Path("data/ch10/dataset/test.jsonl")
@@ -70,7 +72,8 @@ def main() -> None:
     # 打成常量、污染进程内已有模型(实测被污染的参照 logits 差到 1.88,而文件本身没问题)
     ref = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
     ref.eval()
-    threshold = json.loads((OUT / "threshold.json").read_text())["threshold"]
+    threshold_config = json.loads((OUT / "threshold.json").read_text(encoding="utf-8"))
+    threshold = resolve_threshold(threshold_config)
     texts = [json.loads(l)["text"]
              for l in TEST.read_text(encoding="utf-8").splitlines() if l.strip()]
     sess = ort.InferenceSession(str(OUT / "model.onnx"),
@@ -83,8 +86,8 @@ def main() -> None:
             t_logits = ref(**enc).logits.numpy()
             (o_logits,) = sess.run(["logits"], {k: v.numpy() for k, v in enc.items()})
             assert np.allclose(t_logits, o_logits, atol=1e-3), "logits 超容差"
-            t_pred = (1 / (1 + np.exp(-t_logits)) >= threshold)
-            o_pred = (1 / (1 + np.exp(-o_logits)) >= threshold)
+            t_pred = apply_threshold(1 / (1 + np.exp(-t_logits)), threshold)
+            o_pred = apply_threshold(1 / (1 + np.exp(-o_logits)), threshold)
             mismatch += int((t_pred != o_pred).any(axis=1).sum())
     _write_report(len(texts), mismatch)
     if mismatch:

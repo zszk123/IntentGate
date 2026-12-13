@@ -10,9 +10,10 @@ from scripts.ch10.corpus_lib import split_dataset
 
 SRC = pathlib.Path("data/ch10/corpus_labeled.jsonl")
 OUT = pathlib.Path("data/ch10/dataset")
-# 第一版评估翻车的定向补数:光杆「买大了想退」类短句(无商品名/无「尺码」字眼)
-# 训练覆盖不足,尺码打不出来;只补训练集,考题不动
-SUPPLEMENT = pathlib.Path(__file__).parent / "supplement_sizefit.jsonl"
+# 定向补数只进训练集,考题不动:尺码(首轮评估翻车时光杆「买大了想退」类短句覆盖不足)、
+# 多诉求组合(红线复核时模型只判主诉求、漏次要诉求)、易混硬负例(换配件/条件退货运费/订单改码等)
+SUPPLEMENTS = [pathlib.Path(__file__).parent / f"supplement_{n}.jsonl"
+               for n in ("sizefit", "combo", "hard_negatives")]
 
 AUGMENT_PROMPT = """把下面这句电商客服用户问题改写一个变体:换同义词、微调句式(比如改成「我想问一下……」的口气),
 不改原意、不增删诉求。只输出改写后的句子。
@@ -58,8 +59,10 @@ async def main() -> None:
     aug = await augment(train)
     seen = {s["text"] for s in samples}          # 变体撞上任何原句(含考题)就丢弃
     train = train + [a for a in aug if a["text"] not in seen]
-    if SUPPLEMENT.exists():                       # 定向补数只进训练集
-        sup = [json.loads(l) for l in SUPPLEMENT.read_text(encoding="utf-8").splitlines()
+    for sup_path in SUPPLEMENTS:                  # 定向补数只进训练集
+        if not sup_path.exists():
+            continue
+        sup = [json.loads(l) for l in sup_path.read_text(encoding="utf-8").splitlines()
                if l.strip()]
         train = train + [{**s, "origin": "supplement"} for s in sup
                          if s["text"] not in seen]

@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from tokenizers import Tokenizer
 
 from app.core.taxonomy import TOPIC_NAMES
-from scripts.ch10.inference_lib import apply_threshold
+from scripts.ch10.inference_lib import apply_threshold, resolve_threshold
 
 DIR = pathlib.Path("data/ch10/onnx")
 
@@ -20,7 +20,7 @@ _sess = ort.InferenceSession(str(DIR / "model.onnx"), providers=["CPUExecutionPr
 _tok = Tokenizer.from_file(str(DIR / "tokenizer.json"))
 _tok.enable_truncation(max_length=128)
 _tok.enable_padding(pad_id=0, pad_token="[PAD]")
-_threshold: float = json.loads((DIR / "threshold.json").read_text())["threshold"]
+_threshold = resolve_threshold(json.loads((DIR / "threshold.json").read_text(encoding="utf-8")))
 
 
 class ClassifyIn(BaseModel):
